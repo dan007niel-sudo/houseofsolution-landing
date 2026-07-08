@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>House of Solution — The Empowerment Zone | Mülheim an der Ruhr</title>
+<meta name="description" content="House of Solution – The Empowerment Zone. Internationale Pfingstgemeinde in Mülheim an der Ruhr. Gottesdienste in Deutsch, Englisch & Französisch.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1F3A; --royal:#1B4B8F; --royal-light:#2c63b0;
+    --gold:#E0A82E; --gold-soft:#F2C14E; --cream:#F8F6F1; --ink:#11151c;
+    --muted:#5a6472; --line:rgba(11,31,58,.10); --white:#ffffff;
+    --shadow:0 18px 50px -20px rgba(11,31,58,.45);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.display{font-family:'Sora',sans-serif;line-height:1.1;letter-spacing:-.02em}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1140px,92vw);margin-inline:auto}
+  section{padding:clamp(56px,8vw,104px) 0}
+  .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:100px;font-weight:700;font-size:.96rem;transition:.25s;cursor:pointer;border:none}
+  .btn-gold{background:var(--gold);color:var(--navy)}
+  .btn-gold:hover{background:var(--gold-soft);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,.5)}
+  .btn-ghost:hover{background:rgba(255,255,255,.12);border-color:#fff}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-navy:hover{background:var(--royal);transform:translateY(-2px)}
+
+  /* NAV */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(11,31,58,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{height:46px;width:auto;display:block}
+  .brand .bt{color:#fff;font-family:'Sora';font-weight:700;font-size:1.02rem;line-height:1.05}
+  .brand .bt small{display:block;font-family:'Plus Jakarta Sans';font-weight:500;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft)}
+  .nav-links{display:flex;align-items:center;gap:26px}
+  .nav-links a{color:rgba(255,255,255,.82);font-weight:600;font-size:.92rem}
+  .nav-links a:hover{color:#fff}
+  .lang{display:flex;gap:4px;background:rgba(255,255,255,.1);border-radius:100px;padding:4px}
+  .lang button{background:none;border:none;color:rgba(255,255,255,.7);font-weight:700;font-size:.78rem;padding:5px 10px;border-radius:100px;cursor:pointer;font-family:inherit}
+  .lang button.active{background:var(--gold);color:var(--navy)}
+  .nav-cta{display:inline-flex}
+  .burger{display:none;background:none;border:none;color:#fff;font-size:1.6rem;cursor:pointer}
+
+  /* HERO */
+  .hero{position:relative;background:
+      radial-gradient(1200px 600px at 75% -10%,rgba(224,168,46,.22),transparent 60%),
+      linear-gradient(160deg,#0B1F3A 0%,#102a52 55%,#0B1F3A 100%);
+      color:#fff;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;background:
+      radial-gradient(2px 2px at 20% 30%,rgba(255,255,255,.25),transparent),
+      radial-gradient(2px 2px at 80% 50%,rgba(255,255,255,.18),transparent),
+      radial-gradient(1.5px 1.5px at 50% 80%,rgba(255,255,255,.15),transparent);opacity:.5}
+  .hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center;padding:clamp(60px,9vw,120px) 0 clamp(70px,9vw,120px)}
+  .hero h1{font-size:clamp(2.5rem,5.4vw,4.3rem);font-weight:800;margin-bottom:22px}
+  .hero h1 .hl{color:var(--gold-soft)}
+  .hero p.lead{font-size:clamp(1.05rem,1.6vw,1.28rem);color:rgba(255,255,255,.85);max-width:46ch;margin-bottom:32px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:26px;backdrop-filter:blur(6px)}
+  .hero-card h3{color:#fff;font-size:1.1rem;margin-bottom:16px;display:flex;align-items:center;gap:9px}
+  .svc{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+  .svc:last-child{border-bottom:none}
+  .svc .d{font-weight:700;color:#fff}
+  .svc .s{font-size:.82rem;color:rgba(255,255,255,.65)}
+  .svc .t{font-family:'Sora';font-weight:700;color:var(--gold-soft)}
+  .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .badge{font-size:.78rem;font-weight:700;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 13px;border-radius:100px;color:rgba(255,255,255,.9)}
+
+  /* NEW HERE */
+  .new{background:var(--white)}
+  .new-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin-top:38px}
+  .ncard{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;transition:.25s}
+  .ncard:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .ncard .ic{width:50px;height:50px;border-radius:14px;background:var(--navy);display:grid;place-items:center;font-size:1.5rem;margin-bottom:18px}
+  .ncard h3{font-size:1.18rem;margin-bottom:9px;color:var(--navy)}
+  .ncard p{color:var(--muted);font-size:.96rem}
+  .sec-head{max-width:60ch}
+  .sec-head h2{font-size:clamp(1.9rem,3.6vw,2.8rem);color:var(--navy);margin-bottom:14px}
+  .sec-head p{color:var(--muted);font-size:1.06rem}
+  .center{margin-inline:auto;text-align:center}
+
+  /* ABOUT */
+  .about{background:linear-gradient(160deg,#0B1F3A,#102a52);color:#fff}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+  .about h2{color:#fff;font-size:clamp(1.9rem,3.6vw,2.8rem);margin-bottom:20px}
+  .about .quote{font-family:'Sora';font-size:1.5rem;color:var(--gold-soft);line-height:1.3;margin:24px 0;font-weight:600}
+  .about p{color:rgba(255,255,255,.84);margin-bottom:16px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:26px}
+  .stat .n{font-family:'Sora';font-size:2.4rem;font-weight:800;color:var(--gold-soft)}
+  .stat .l{font-size:.92rem;color:rgba(255,255,255,.78);margin-top:4px}
+
+  /* PASTOR */
+  .pastor{background:var(--cream)}
+  .pastor-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center}
+  .pastor-photo{aspect-ratio:4/5;border-radius:24px;background:
+      radial-gradient(circle at 50% 35%,rgba(224,168,46,.25),transparent 60%),
+      linear-gradient(160deg,#1B4B8F,#0B1F3A);
+      display:grid;place-items:center;text-align:center;color:rgba(255,255,255,.55);box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .pastor-photo span{font-size:.85rem;padding:0 30px}
+  .pastor-photo .ring{position:absolute;width:120px;height:120px;border:2px solid var(--gold);border-radius:50%;opacity:.4}
+  .pastor h2{color:var(--navy);font-size:clamp(1.9rem,3.6vw,2.6rem);margin-bottom:6px}
+  .pastor .role{color:var(--gold);font-weight:700;letter-spacing:.04em;margin-bottom:18px}
+  .pastor p{color:var(--muted);margin-bottom:14px}
+  .pastor .lead-couple{display:inline-flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .chip{font-size:.82rem;font-weight:700;background:#fff;border:1px solid var(--line);padding:7px 14px;border-radius:100px;color:var(--navy)}
+
+  /* MINISTRIES */
+  .min{background:var(--white)}
+  .min-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:38px}
+  .mtile{border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center;transition:.25s;background:var(--cream)}
+  .mtile:hover{background:var(--navy);transform:translateY(-4px)}
+  .mtile:hover *{color:#fff!important}
+  .mtile .e{font-size:1.9rem;margin-bottom:12px}
+  .mtile h4{color:var(--navy);font-size:1.02rem;font-family:'Sora'}
+  .mtile p{color:var(--muted);font-size:.83rem;margin-top:5px}
+
+  /* WATCH */
+  .watch{background:linear-gradient(160deg,#102a52,#0B1F3A);color:#fff}
+  .watch-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:46px;align-items:center}
+  .watch h2{color:#fff;font-size:clamp(1.9rem,3.6vw,2.8rem);margin-bottom:16px}
+  .watch p{color:rgba(255,255,255,.82);margin-bottom:24px}
+  .player{aspect-ratio:16/9;border-radius:var(--radius);background:linear-gradient(135deg,#1B4B8F,#0B1F3A);display:grid;place-items:center;cursor:pointer;border:1px solid rgba(255,255,255,.18);position:relative;overflow:hidden;box-shadow:var(--shadow)}
+  .play-btn{width:74px;height:74px;border-radius:50%;background:var(--gold);display:grid;place-items:center;transition:.25s}
+  .player:hover .play-btn{transform:scale(1.08);background:var(--gold-soft)}
+  .play-btn::after{content:"";border-left:22px solid var(--navy);border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:5px}
+  .watch-links{display:flex;gap:12px;flex-wrap:wrap}
+
+  /* GIVE */
+  .give{background:var(--gold);color:var(--navy);text-align:center}
+  .give h2{font-size:clamp(1.9rem,3.6vw,2.8rem);margin-bottom:14px}
+  .give p{max-width:52ch;margin:0 auto 28px;font-size:1.06rem;color:#3a2e10}
+
+  /* VISIT */
+  .visit{background:var(--cream)}
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch}
+  .visit-info h2{color:var(--navy);font-size:clamp(1.9rem,3.6vw,2.6rem);margin-bottom:20px}
+  .vrow{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+  .vrow .ic{font-size:1.3rem;flex:none}
+  .vrow b{color:var(--navy);display:block}
+  .vrow span{color:var(--muted)}
+  .map{border-radius:var(--radius);overflow:hidden;min-height:320px;box-shadow:var(--shadow)}
+  .map iframe{width:100%;height:100%;min-height:320px;border:0}
+
+  /* FOOTER */
+  footer{background:var(--navy);color:#fff;padding:60px 0 30px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px}
+  footer .brand .bt{color:#fff}
+  footer p{color:rgba(255,255,255,.66);font-size:.92rem;margin-top:14px;max-width:38ch}
+  footer h5{font-family:'Sora';font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:16px}
+  footer ul{list-style:none}
+  footer ul li{margin-bottom:10px}
+  footer ul a{color:rgba(255,255,255,.78);font-size:.94rem}
+  footer ul a:hover{color:var(--gold-soft)}
+  .socials{display:flex;gap:10px;margin-top:6px}
+  .socials a{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;transition:.25s;font-weight:700;font-size:.8rem}
+  .socials a:hover{background:var(--gold);color:var(--navy)}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:rgba(255,255,255,.55);font-size:.84rem}
+
+  .preview-tag{position:fixed;bottom:16px;right:16px;z-index:99;background:var(--navy);color:#fff;font-size:.74rem;font-weight:700;padding:9px 15px;border-radius:100px;box-shadow:var(--shadow);border:1px solid var(--gold)}
+  .preview-tag span{color:var(--gold-soft)}
+
+  @media(max-width:880px){
+    .nav-links{display:none}
+    .burger{display:block}
+    .hero-in,.about-grid,.pastor-grid,.watch-grid,.visit-grid{grid-template-columns:1fr;gap:34px}
+    .new-grid{grid-template-columns:1fr}
+    .min-grid{grid-template-columns:1fr 1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .pastor-photo{aspect-ratio:16/10}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <img src="logo.png" alt="House of Solution Logo">
+      <span class="bt">House of Solution<small>The Empowerment Zone</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#new" data-i18n="nav_new">Neu hier?</a>
+      <a href="#about" data-i18n="nav_about">Über uns</a>
+      <a href="#pastor" data-i18n="nav_pastor">Leitung</a>
+      <a href="#watch" data-i18n="nav_watch">Mediathek</a>
+      <a href="#visit" data-i18n="nav_visit">Besuchen</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="lang" id="lang">
+        <button data-lang="de" class="active">DE</button>
+        <button data-lang="en">EN</button>
+        <button data-lang="fr">FR</button>
+      </div>
+      <a href="#visit" class="btn btn-gold nav-cta" data-i18n="nav_cta">Besuch planen</a>
+      <button class="burger" onclick="document.querySelector('.nav-links').scrollIntoView()">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top" style="padding:0">
+  <div class="wrap hero-in">
+    <div>
+      <div class="eyebrow" data-i18n="hero_eyebrow">Internationale Gemeinde · Mülheim an der Ruhr</div>
+      <h1 data-i18n="hero_title">Ein Ort, an dem aus <span class="hl">Problemen Lösungen</span> werden.</h1>
+      <p class="lead" data-i18n="hero_lead">Willkommen im House of Solution – der Empowerment Zone. Eine lebendige Familie aus über 26 Nationen, in der jeder dazugehört. Krankenhaus für Sünder, kein Museum für Heilige.</p>
+      <div class="hero-cta">
+        <a href="#visit" class="btn btn-gold" data-i18n="hero_cta1">Sonntag besuchen</a>
+        <a href="#watch" class="btn btn-ghost" data-i18n="hero_cta2">▶ Gottesdienst ansehen</a>
+      </div>
+      <div class="badges">
+        <span class="badge" data-i18n="badge1">🌍 26+ Nationen</span>
+        <span class="badge" data-i18n="badge2">🗣️ DE · EN · FR</span>
+        <span class="badge" data-i18n="badge3">👨‍👩‍👧 Kinder & Jugend</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>🕘 <span data-i18n="svc_title">Gottesdienstzeiten</span></h3>
+      <div class="svc"><div><div class="d" data-i18n="svc_sun_d">Sonntag</div><div class="s" data-i18n="svc_sun_s">Hauptgottesdienst</div></div><div class="t">13:00</div></div>
+      <div class="svc"><div><div class="d" data-i18n="svc_wed_d">Mittwoch</div><div class="s" data-i18n="svc_wed_s">Bibelstudium</div></div><div class="t">19:00</div></div>
+      <div class="svc"><div><div class="d" data-i18n="svc_fri_d">Freitag</div><div class="s" data-i18n="svc_fri_s">Gebetsabend</div></div><div class="t">19:00</div></div>
+      <div style="margin-top:18px;font-size:.85rem;color:rgba(255,255,255,.6)" data-i18n="svc_addr">📍 Auerstr. 54, 45468 Mülheim an der Ruhr</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEW HERE -->
+<section class="new" id="new">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="eyebrow" data-i18n="new_eyebrow">Du bist neu?</div>
+      <h2 data-i18n="new_title">Das erwartet dich beim ersten Mal</h2>
+      <p data-i18n="new_sub">Keine Sorge — du musst nichts wissen, nichts mitbringen und niemanden kennen. Komm, wie du bist.</p>
+    </div>
+    <div class="new-grid">
+      <div class="ncard"><div class="ic">🤝</div><h3 data-i18n="nc1_t">Herzlich willkommen</h3><p data-i18n="nc1_p">Unser Welcome-Team begrüßt dich am Eingang und zeigt dir alles. Du bist nie allein.</p></div>
+      <div class="ncard"><div class="ic">🎶</div><h3 data-i18n="nc2_t">Lebendiger Lobpreis</h3><p data-i18n="nc2_p">Kraftvolle Musik, eine ermutigende Predigt und Gebet — auf Deutsch, Englisch & Französisch.</p></div>
+      <div class="ncard"><div class="ic">🧒</div><h3 data-i18n="nc3_t">Für deine Kinder</h3><p data-i18n="nc3_p">Während des Gottesdienstes gibt es ein liebevolles Programm für Kinder jeden Alters.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="eyebrow" data-i18n="about_eyebrow">Wer wir sind</div>
+      <h2 data-i18n="about_title">Eine Familie, die Leben verändert</h2>
+      <p class="quote" data-i18n="about_quote">„Ein Krankenhaus für Sünder — kein Museum für Heilige."</p>
+      <p data-i18n="about_p1">Das House of Solution ist eine bibelorientierte, charismatische Gemeinde mit Menschen aus über 26 Nationen. Wir glauben an die transformierende Kraft des Evangeliums — für dein Leben, deine Familie, deine Stadt.</p>
+      <p data-i18n="about_p2">Als Dienst der Light House International Christian Fellowship ist es unsere Vision, Leben, Familien und Gemeinschaften zu verändern und so Nationen für Gott zu gewinnen.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">26+</div><div class="l" data-i18n="stat1">Nationen, eine Familie</div></div>
+      <div class="stat"><div class="n">3</div><div class="l" data-i18n="stat2">Sprachen im Gottesdienst</div></div>
+      <div class="stat"><div class="n">3×</div><div class="l" data-i18n="stat3">Gottesdienste pro Woche</div></div>
+      <div class="stat"><div class="n">∞</div><div class="l" data-i18n="stat4">Platz für dich</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PASTOR -->
+<section class="pastor" id="pastor">
+  <div class="wrap pastor-grid">
+    <div class="pastor-photo"><div class="ring"></div><span data-i18n="pastor_photo">[ Foto: Rev. Edmund &amp; Rev. Theresa Sackey-Brown ]</span></div>
+    <div>
+      <div class="eyebrow" data-i18n="pastor_eyebrow">Eure Leitung</div>
+      <h2>Rev. Edmund Sackey-Brown</h2>
+      <div class="role" data-i18n="pastor_role">Gründer &amp; Hauptpastor</div>
+      <p data-i18n="pastor_p1">Geboren in Ghana, kam Pastor Edmund als Missionar nach Deutschland und baute aus einer Gemeinde von zwei Menschen eine lebendige internationale Familie. Heute ist er Prediger, Autor, Konferenzredner und geistlicher Vater für viele.</p>
+      <p data-i18n="pastor_p2">Gemeinsam mit seiner Frau Rev. Theresa Sackey-Brown leitet er das House of Solution mit einem Herz für Menschen, Würde und gelebte Vielfalt.</p>
+      <div class="lead-couple">
+        <span class="chip">✍️ <span data-i18n="chip1">Autor</span></span>
+        <span class="chip">🎤 <span data-i18n="chip2">Konferenzredner</span></span>
+        <span class="chip">🌍 <span data-i18n="chip3">Missionar</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MINISTRIES -->
+<section class="min" id="min">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="eyebrow" data-i18n="min_eyebrow">Mittendrin statt nur dabei</div>
+      <h2 data-i18n="min_title">Finde deinen Platz</h2>
+    </div>
+    <div class="min-grid">
+      <div class="mtile"><div class="e">🧒</div><h4 data-i18n="m1">Kinderdienst</h4></div>
+      <div class="mtile"><div class="e">🔥</div><h4 data-i18n="m2">Jugend & Teens</h4></div>
+      <div class="mtile"><div class="e">🎶</div><h4 data-i18n="m3">Chor & Band</h4></div>
+      <div class="mtile"><div class="e">💗</div><h4 data-i18n="m4">Frauen</h4></div>
+      <div class="mtile"><div class="e">💪</div><h4 data-i18n="m5">Männer</h4></div>
+      <div class="mtile"><div class="e">🙏</div><h4 data-i18n="m6">Gebet</h4></div>
+      <div class="mtile"><div class="e">🏠</div><h4 data-i18n="m7">Hauskreise</h4></div>
+      <div class="mtile"><div class="e">🤲</div><h4 data-i18n="m8">Seelsorge</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- WATCH -->
+<section class="watch" id="watch">
+  <div class="wrap watch-grid">
+    <div>
+      <div class="eyebrow" data-i18n="watch_eyebrow">HOSTV · Mediathek</div>
+      <h2 data-i18n="watch_title">Erlebe den Gottesdienst — überall</h2>
+      <p data-i18n="watch_p">Verpasst du einen Sonntag? Schau dir Predigten und Livestreams jederzeit auf unserem Kanal an. Lass dich ermutigen, wo immer du bist.</p>
+      <div class="watch-links">
+        <a href="https://www.youtube.com/@houseofsolution" target="_blank" class="btn btn-gold" data-i18n="watch_yt">▶ YouTube-Kanal</a>
+        <a href="https://www.facebook.com/LHICF/" target="_blank" class="btn btn-ghost" data-i18n="watch_fb">Facebook Live</a>
+      </div>
+    </div>
+    <a href="https://www.youtube.com/@houseofsolution" target="_blank" class="player"><div class="play-btn"></div></a>
+  </div>
+</section>
+
+<!-- GIVE -->
+<section class="give" id="give">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--navy)" data-i18n="give_eyebrow">Gemeinsam Gutes tun</div>
+    <h2 data-i18n="give_title">Unterstütze die Vision</h2>
+    <p data-i18n="give_p">Deine Gabe hilft uns, Menschen zu erreichen, Familien zu stärken und unsere Stadt zu segnen. Danke, dass du Teil davon bist.</p>
+    <a href="https://www.paypal.me/houseofsolutionapp" target="_blank" class="btn btn-navy" data-i18n="give_btn">💛 Jetzt spenden</a>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+  <div class="wrap visit-grid">
+    <div class="visit-info">
+      <div class="eyebrow" data-i18n="visit_eyebrow">Wir freuen uns auf dich</div>
+      <h2 data-i18n="visit_title">Komm vorbei</h2>
+      <div class="vrow"><div class="ic">📍</div><div><b data-i18n="visit_addr_t">Adresse</b><span>Auerstr. 54, 45468 Mülheim an der Ruhr</span></div></div>
+      <div class="vrow"><div class="ic">🕘</div><div><b data-i18n="visit_time_t">Zeiten</b><span data-i18n="visit_time_s">So 13:00 · Mi 19:00 · Fr 19:00</span></div></div>
+      <div class="vrow"><div class="ic">📞</div><div><b data-i18n="visit_phone_t">Telefon / WhatsApp</b><span>0208 94187285 · +49 1575 0816896</span></div></div>
+      <div class="vrow"><div class="ic">✉️</div><div><b>E-Mail</b><span>info@houseofsolution.de</span></div></div>
+      <a href="https://www.google.com/maps/dir/?api=1&destination=Auerstr.+54,+45468+M%C3%BClheim+an+der+Ruhr" target="_blank" class="btn btn-navy" style="margin-top:8px" data-i18n="visit_btn">🧭 Route planen</a>
+    </div>
+    <div class="map">
+      <iframe loading="lazy" src="https://www.google.com/maps?q=Auerstr.+54,+45468+M%C3%BClheim+an+der+Ruhr&output=embed" title="Karte House of Solution"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand"><img src="logo.png" alt="HOS" style="height:50px"><span class="bt">House of Solution<small>The Empowerment Zone</small></span></div>
+        <p data-i18n="foot_p">Internationale Pfingstgemeinde in Mülheim an der Ruhr. Ein Dienst der Light House International Christian Fellowship.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/LHICF/" target="_blank" title="Facebook">f</a>
+          <a href="https://www.instagram.com/houseofsolutionmh/" target="_blank" title="Instagram">ig</a>
+          <a href="https://www.youtube.com/@houseofsolution" target="_blank" title="YouTube">yt</a>
+        </div>
+      </div>
+      <div>
+        <h5 data-i18n="foot_nav">Navigation</h5>
+        <ul>
+          <li><a href="#new" data-i18n="nav_new">Neu hier?</a></li>
+          <li><a href="#about" data-i18n="nav_about">Über uns</a></li>
+          <li><a href="#pastor" data-i18n="nav_pastor">Leitung</a></li>
+          <li><a href="#watch" data-i18n="nav_watch">Mediathek</a></li>
+          <li><a href="#give" data-i18n="nav_give">Spenden</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-i18n="foot_contact">Kontakt</h5>
+        <ul>
+          <li>Auerstr. 54</li>
+          <li>45468 Mülheim a. d. Ruhr</li>
+          <li><a href="tel:+4920894187285">0208 94187285</a></li>
+          <li><a href="mailto:info@houseofsolution.de">info@houseofsolution.de</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 House of Solution e. V. · Mülheim an der Ruhr</span>
+      <span data-i18n="foot_legal">Impressum · Datenschutz</span>
+    </div>
+  </div>
+</footer>
+
+<div class="preview-tag"><span>●</span> Konzept-Vorschau · <span data-i18n="tag">erstellt für House of Solution</span></div>
+
+<script>
+const I18N = {
+  de:{
+    nav_new:"Neu hier?",nav_about:"Über uns",nav_pastor:"Leitung",nav_watch:"Mediathek",nav_visit:"Besuchen",nav_give:"Spenden",nav_cta:"Besuch planen",
+    hero_eyebrow:"Internationale Gemeinde · Mülheim an der Ruhr",
+    hero_title:'Ein Ort, an dem aus <span class="hl">Problemen Lösungen</span> werden.',
+    hero_lead:"Willkommen im House of Solution – der Empowerment Zone. Eine lebendige Familie aus über 26 Nationen, in der jeder dazugehört. Krankenhaus für Sünder, kein Museum für Heilige.",
+    hero_cta1:"Sonntag besuchen",hero_cta2:"▶ Gottesdienst ansehen",
+    badge1:"🌍 26+ Nationen",badge2:"🗣️ DE · EN · FR",badge3:"👨‍👩‍👧 Kinder & Jugend",
+    svc_title:"Gottesdienstzeiten",svc_sun_d:"Sonntag",svc_sun_s:"Hauptgottesdienst",svc_wed_d:"Mittwoch",svc_wed_s:"Bibelstudium",svc_fri_d:"Freitag",svc_fri_s:"Gebetsabend",svc_addr:"📍 Auerstr. 54, 45468 Mülheim an der Ruhr",
+    new_eyebrow:"Du bist neu?",new_title:"Das erwartet dich beim ersten Mal",new_sub:"Keine Sorge — du musst nichts wissen, nichts mitbringen und niemanden kennen. Komm, wie du bist.",
+    nc1_t:"Herzlich willkommen",nc1_p:"Unser Welcome-Team begrüßt dich am Eingang und zeigt dir alles. Du bist nie allein.",
+    nc2_t:"Lebendiger Lobpreis",nc2_p:"Kraftvolle Musik, eine ermutigende Predigt und Gebet — auf Deutsch, Englisch & Französisch.",
+    nc3_t:"Für deine Kinder",nc3_p:"Während des Gottesdienstes gibt es ein liebevolles Programm für Kinder jeden Alters.",
+    about_eyebrow:"Wer wir sind",about_title:"Eine Familie, die Leben verändert",about_quote:'„Ein Krankenhaus für Sünder — kein Museum für Heilige."',
+    about_p1:"Das House of Solution ist eine bibelorientierte, charismatische Gemeinde mit Menschen aus über 26 Nationen. Wir glauben an die transformierende Kraft des Evangeliums — für dein Leben, deine Familie, deine Stadt.",
+    about_p2:"Als Dienst der Light House International Christian Fellowship ist es unsere Vision, Leben, Familien und Gemeinschaften zu verändern und so Nationen für Gott zu gewinnen.",
+    stat1:"Nationen, eine Familie",stat2:"Sprachen im Gottesdienst",stat3:"Gottesdienste pro Woche",stat4:"Platz für dich",
+    pastor_eyebrow:"Eure Leitung",pastor_role:"Gründer & Hauptpastor",pastor_photo:"[ Foto: Rev. Edmund & Rev. Theresa Sackey-Brown ]",
+    pastor_p1:"Geboren in Ghana, kam Pastor Edmund als Missionar nach Deutschland und baute aus einer Gemeinde von zwei Menschen eine lebendige internationale Familie. Heute ist er Prediger, Autor, Konferenzredner und geistlicher Vater für viele.",
+    pastor_p2:"Gemeinsam mit seiner Frau Rev. Theresa Sackey-Brown leitet er das House of Solution mit einem Herz für Menschen, Würde und gelebte Vielfalt.",
+    chip1:"Autor",chip2:"Konferenzredner",chip3:"Missionar",
+    min_eyebrow:"Mittendrin statt nur dabei",min_title:"Finde deinen Platz",
+    m1:"Kinderdienst",m2:"Jugend & Teens",m3:"Chor & Band",m4:"Frauen",m5:"Männer",m6:"Gebet",m7:"Hauskreise",m8:"Seelsorge",
+    watch_eyebrow:"HOSTV · Mediathek",watch_title:"Erlebe den Gottesdienst — überall",watch_p:"Verpasst du einen Sonntag? Schau dir Predigten und Livestreams jederzeit auf unserem Kanal an. Lass dich ermutigen, wo immer du bist.",watch_yt:"▶ YouTube-Kanal",watch_fb:"Facebook Live",
+    give_eyebrow:"Gemeinsam Gutes tun",give_title:"Unterstütze die Vision",give_p:"Deine Gabe hilft uns, Menschen zu erreichen, Familien zu stärken und unsere Stadt zu segnen. Danke, dass du Teil davon bist.",give_btn:"💛 Jetzt spenden",
+    visit_eyebrow:"Wir freuen uns auf dich",visit_title:"Komm vorbei",visit_addr_t:"Adresse",visit_time_t:"Zeiten",visit_time_s:"So 13:00 · Mi 19:00 · Fr 19:00",visit_phone_t:"Telefon / WhatsApp",visit_btn:"🧭 Route planen",
+    foot_p:"Internationale Pfingstgemeinde in Mülheim an der Ruhr. Ein Dienst der Light House International Christian Fellowship.",foot_nav:"Navigation",foot_contact:"Kontakt",foot_legal:"Impressum · Datenschutz",tag:"erstellt für House of Solution"
+  },
+  en:{
+    nav_new:"New here?",nav_about:"About",nav_pastor:"Leadership",nav_watch:"Watch",nav_visit:"Visit",nav_give:"Give",nav_cta:"Plan a visit",
+    hero_eyebrow:"International Church · Mülheim an der Ruhr",
+    hero_title:'A place where <span class="hl">problems become solutions</span>.',
+    hero_lead:"Welcome to House of Solution – the Empowerment Zone. A vibrant family of over 26 nations where everyone belongs. A hospital for sinners, not a museum for saints.",
+    hero_cta1:"Join us Sunday",hero_cta2:"▶ Watch a service",
+    badge1:"🌍 26+ nations",badge2:"🗣️ DE · EN · FR",badge3:"👨‍👩‍👧 Kids & Youth",
+    svc_title:"Service Times",svc_sun_d:"Sunday",svc_sun_s:"Main Service",svc_wed_d:"Wednesday",svc_wed_s:"Bible Study",svc_fri_d:"Friday",svc_fri_s:"Prayer Night",svc_addr:"📍 Auerstr. 54, 45468 Mülheim an der Ruhr",
+    new_eyebrow:"First time?",new_title:"What to expect on your first visit",new_sub:"Don't worry — you don't need to know anything, bring anything, or know anyone. Come as you are.",
+    nc1_t:"A warm welcome",nc1_p:"Our welcome team greets you at the door and shows you around. You're never on your own.",
+    nc2_t:"Vibrant worship",nc2_p:"Powerful music, an encouraging message and prayer — in German, English & French.",
+    nc3_t:"For your kids",nc3_p:"A loving programme for children of every age runs during the service.",
+    about_eyebrow:"Who we are",about_title:"A family that changes lives",about_quote:'"A hospital for sinners — not a museum for saints."',
+    about_p1:"House of Solution is a Bible-centred, charismatic church with people from over 26 nations. We believe in the transforming power of the Gospel — for your life, your family, your city.",
+    about_p2:"As a ministry of Light House International Christian Fellowship, our vision is to transform lives, families and communities and so to change nations for God.",
+    stat1:"nations, one family",stat2:"languages in worship",stat3:"services every week",stat4:"room for you",
+    pastor_eyebrow:"Your leadership",pastor_role:"Founder & Senior Pastor",pastor_photo:"[ Photo: Rev. Edmund & Rev. Theresa Sackey-Brown ]",
+    pastor_p1:"Born in Ghana, Pastor Edmund came to Germany as a missionary and grew a church of two people into a vibrant international family. Today he is a preacher, author, conference speaker and spiritual father to many.",
+    pastor_p2:"Together with his wife Rev. Theresa Sackey-Brown, he leads House of Solution with a heart for people, dignity and lived diversity.",
+    chip1:"Author",chip2:"Conference speaker",chip3:"Missionary",
+    min_eyebrow:"More than a spectator",min_title:"Find your place",
+    m1:"Kids",m2:"Youth & Teens",m3:"Choir & Band",m4:"Women",m5:"Men",m6:"Prayer",m7:"Home groups",m8:"Pastoral care",
+    watch_eyebrow:"HOSTV · Media",watch_title:"Experience the service — anywhere",watch_p:"Missed a Sunday? Watch sermons and livestreams anytime on our channel. Be encouraged wherever you are.",watch_yt:"▶ YouTube channel",watch_fb:"Facebook Live",
+    give_eyebrow:"Doing good together",give_title:"Support the vision",give_p:"Your gift helps us reach people, strengthen families and bless our city. Thank you for being part of it.",give_btn:"💛 Give now",
+    visit_eyebrow:"We can't wait to meet you",visit_title:"Come and visit",visit_addr_t:"Address",visit_time_t:"Times",visit_time_s:"Sun 13:00 · Wed 19:00 · Fri 19:00",visit_phone_t:"Phone / WhatsApp",visit_btn:"🧭 Get directions",
+    foot_p:"International Pentecostal church in Mülheim an der Ruhr. A ministry of Light House International Christian Fellowship.",foot_nav:"Navigation",foot_contact:"Contact",foot_legal:"Imprint · Privacy",tag:"created for House of Solution"
+  },
+  fr:{
+    nav_new:"Nouveau ?",nav_about:"À propos",nav_pastor:"Direction",nav_watch:"Médias",nav_visit:"Visiter",nav_give:"Donner",nav_cta:"Planifier",
+    hero_eyebrow:"Église internationale · Mülheim an der Ruhr",
+    hero_title:'Un lieu où les <span class="hl">problèmes deviennent des solutions</span>.',
+    hero_lead:"Bienvenue à House of Solution – la Empowerment Zone. Une famille vivante de plus de 26 nations où chacun a sa place. Un hôpital pour les pécheurs, pas un musée pour les saints.",
+    hero_cta1:"Venez dimanche",hero_cta2:"▶ Voir un culte",
+    badge1:"🌍 26+ nations",badge2:"🗣️ DE · EN · FR",badge3:"👨‍👩‍👧 Enfants & Jeunes",
+    svc_title:"Horaires des cultes",svc_sun_d:"Dimanche",svc_sun_s:"Culte principal",svc_wed_d:"Mercredi",svc_wed_s:"Étude biblique",svc_fri_d:"Vendredi",svc_fri_s:"Soirée de prière",svc_addr:"📍 Auerstr. 54, 45468 Mülheim an der Ruhr",
+    new_eyebrow:"Première fois ?",new_title:"Ce qui vous attend lors de votre première visite",new_sub:"Pas d'inquiétude — vous n'avez besoin de rien savoir, rien apporter, ni connaître personne. Venez comme vous êtes.",
+    nc1_t:"Un accueil chaleureux",nc1_p:"Notre équipe d'accueil vous salue à l'entrée et vous guide. Vous n'êtes jamais seul.",
+    nc2_t:"Une louange vivante",nc2_p:"Une musique puissante, un message encourageant et la prière — en allemand, anglais & français.",
+    nc3_t:"Pour vos enfants",nc3_p:"Un programme bienveillant pour les enfants de tout âge a lieu pendant le culte.",
+    about_eyebrow:"Qui nous sommes",about_title:"Une famille qui transforme des vies",about_quote:'« Un hôpital pour les pécheurs — pas un musée pour les saints. »',
+    about_p1:"House of Solution est une église charismatique centrée sur la Bible, avec des personnes de plus de 26 nations. Nous croyons en la puissance transformatrice de l'Évangile — pour votre vie, votre famille, votre ville.",
+    about_p2:"En tant que ministère de la Light House International Christian Fellowship, notre vision est de transformer des vies, des familles et des communautés, et ainsi de changer des nations pour Dieu.",
+    stat1:"nations, une famille",stat2:"langues au culte",stat3:"cultes par semaine",stat4:"de la place pour vous",
+    pastor_eyebrow:"Votre direction",pastor_role:"Fondateur & Pasteur principal",pastor_photo:"[ Photo : Rev. Edmund & Rev. Theresa Sackey-Brown ]",
+    pastor_p1:"Né au Ghana, le pasteur Edmund est venu en Allemagne comme missionnaire et a fait grandir une église de deux personnes en une famille internationale vivante. Il est aujourd'hui prédicateur, auteur, conférencier et père spirituel pour beaucoup.",
+    pastor_p2:"Avec son épouse Rev. Theresa Sackey-Brown, il dirige House of Solution avec un cœur pour les gens, la dignité et la diversité vécue.",
+    chip1:"Auteur",chip2:"Conférencier",chip3:"Missionnaire",
+    min_eyebrow:"Plus qu'un spectateur",min_title:"Trouvez votre place",
+    m1:"Enfants",m2:"Jeunes & Ados",m3:"Chœur & Groupe",m4:"Femmes",m5:"Hommes",m6:"Prière",m7:"Groupes de maison",m8:"Accompagnement",
+    watch_eyebrow:"HOSTV · Médias",watch_title:"Vivez le culte — partout",watch_p:"Vous avez manqué un dimanche ? Regardez les prédications et les directs à tout moment sur notre chaîne. Soyez encouragé où que vous soyez.",watch_yt:"▶ Chaîne YouTube",watch_fb:"Facebook Live",
+    give_eyebrow:"Faire le bien ensemble",give_title:"Soutenez la vision",give_p:"Votre don nous aide à toucher des personnes, à renforcer des familles et à bénir notre ville. Merci d'en faire partie.",give_btn:"💛 Faire un don",
+    visit_eyebrow:"Nous avons hâte de vous rencontrer",visit_title:"Venez nous voir",visit_addr_t:"Adresse",visit_time_t:"Horaires",visit_time_s:"Dim 13:00 · Mer 19:00 · Ven 19:00",visit_phone_t:"Téléphone / WhatsApp",visit_btn:"🧭 Itinéraire",
+    foot_p:"Église pentecôtiste internationale à Mülheim an der Ruhr. Un ministère de la Light House International Christian Fellowship.",foot_nav:"Navigation",foot_contact:"Contact",foot_legal:"Mentions légales · Confidentialité",tag:"créé pour House of Solution"
+  }
+};
+function setLang(lang){
+  const dict=I18N[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.getAttribute('data-i18n');
+    if(dict[k]!==undefined) el.innerHTML=dict[k];
+  });
+  document.documentElement.lang=lang;
+  document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+}
+document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+setLang('de');
+</script>
+</body>
+</html>
